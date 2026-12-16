@@ -14,10 +14,6 @@ android {
     namespace = "org.prauga.keyboard"
     ndkVersion = "25.1.8937393"
 
-    useLibrary("android.test.runner")
-    useLibrary("android.test.base")
-    useLibrary("android.test.mock")
-
     defaultConfig {
         applicationId = "org.prauga.keyboard"
         versionCode = rootProject.extra["versionCode"] as Int
@@ -25,6 +21,16 @@ android {
 
         testApplicationId = "org.prauga.keyboard.tests"
         vectorDrawables.useSupportLibrary = false
+    }
+
+    sourceSets {
+        getByName("androidTest") {
+            java.setSrcDirs(listOf("src/benchmark/java"))
+            kotlin.setSrcDirs(listOf("src/benchmark/java"))
+            assets.setSrcDirs(listOf("src/benchmark/assets"))
+            res.setSrcDirs(emptyList<String>())
+            manifest.srcFile("src/benchmark/AndroidManifest.xml")
+        }
     }
 
     signingConfigs {
@@ -95,13 +101,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     testImplementation(libs.assertk)
-    androidTestImplementation(libs.mockito.core)
-    androidTestImplementation(libs.dexmaker)
-    androidTestImplementation(libs.dexmaker.mockito)
     androidTestImplementation(libs.androidx.test.ext.junit)
-    androidTestImplementation(libs.androidx.test.rules)
-    androidTestImplementation(libs.androidx.uiautomator)
-    androidTestImplementation(libs.androidx.annotation)
+    androidTestImplementation(libs.androidx.test.runner)
 }
 
 val injectedSigning = providers.gradleProperty("android.injected.signing.store.file").isPresent

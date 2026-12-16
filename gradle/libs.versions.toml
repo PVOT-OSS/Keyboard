@@ -6,25 +6,21 @@ assertk = "0.28.1"
 coroutines = "1.11.0"
 activityCompose = "1.12.2"
 agp = "9.5.0"
-annotation = "1.0.0"
 autofill = "1.1.0"
 composeBom = "2026.02.01"
 composeRules = "0.6.8"
 detekt = "2.0.0-alpha.6"
-dexmaker = "1.2"
 jsr305 = "3.0.2"
 junit = "4.13.2"
 kotlin = "2.4.21"
 ktfmt = "0.64"
 lifecycle = "2.11.0"
 material = "1.14.0-alpha09"
-mockito = "1.9.5"
 preference = "1.2.1"
 spotless = "8.11.0"
 turbine = "1.2.1"
-testExtJunit = "1.1.1"
-testRules = "1.1.1"
-uiautomator = "2.2.0"
+testExtJunit = "1.2.1"
+testRunner = "1.6.2"
 viewpager2 = "1.0.0"
 
 [libraries]
@@ -34,19 +30,14 @@ androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
-androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 androidx-autofill = { module = "androidx.autofill:autofill", version.ref = "autofill" }
 androidx-preference = { module = "androidx.preference:preference", version.ref = "preference" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "testExtJunit" }
-androidx-test-rules = { module = "androidx.test:rules", version.ref = "testRules" }
-androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
 androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2" }
-dexmaker = { module = "com.google.dexmaker:dexmaker", version.ref = "dexmaker" }
-dexmaker-mockito = { module = "com.google.dexmaker:dexmaker-mockito", version.ref = "dexmaker" }
 jsr305 = { module = "com.google.code.findbugs:jsr305", version.ref = "jsr305" }
 junit = { module = "junit:junit", version.ref = "junit" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
-mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 assertk = { group = "com.willowtreeapps.assertk", name = "assertk", version.ref = "assertk" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
