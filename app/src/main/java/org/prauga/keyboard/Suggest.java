@@ -221,6 +221,8 @@ public final class Suggest {
                 // If the word is mostly caps, we never auto-correct because this is almost
                 // certainly intentional (and careful input)
                 || wordComposer.isMostlyCaps()
+                // camelCase and words like iPhone are typed on purpose
+                || wordComposer.hasCapitalAfterFirstLetter()
                 // We never auto-correct when suggestions are resumed because it would be unexpected
                 || wordComposer.isResumed()
                 // If we don't have a main dictionary, we never want to auto-correct. The reason

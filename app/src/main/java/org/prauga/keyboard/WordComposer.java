@@ -347,6 +347,11 @@ public final class WordComposer {
         return mCapsCount > 1;
     }
 
+    public boolean hasCapitalAfterFirstLetter() {
+        return mCapsCount > 0 && mTypedWordCache.length() > 0
+                && !Character.isUpperCase(Character.codePointAt(mTypedWordCache, 0));
+    }
+
     /**
      * Returns true if we have digits in the composing word.
      */
