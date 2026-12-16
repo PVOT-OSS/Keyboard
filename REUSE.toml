@@ -47,3 +47,15 @@ path = "app/src/main/assets/licenses/MIT-Glisse.txt"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Kelvin Zhang"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "app/src/main/res/raw/main_en.dict"
+precedence = "override"
+SPDX-FileCopyrightText = ["The Android Open Source Project", "Google LLC (Google Books Ngram data)"]
+SPDX-License-Identifier = "Apache-2.0 AND CC-BY-3.0"
+
+[[annotations]]
+path = "app/src/main/assets/licenses/CC-BY-3.0.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Creative Commons"
+SPDX-License-Identifier = "CC-BY-3.0"

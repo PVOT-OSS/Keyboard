@@ -8,6 +8,7 @@
         <item>AOSP keyboard (LatinIME)</item>
         <item>LineageOS keyboard changes</item>
         <item>AOSP dictionaries</item>
+        <item>Google Books Ngram (English word pairs)</item>
         <item>Unicode CLDR emoji annotations</item>
         <item>PvotLib</item>
         <item>Tabler Icons</item>
@@ -20,6 +21,7 @@
         <item>Copyright 2008 The Android Open Source Project. Apache License 2.0</item>
         <item>Copyright The LineageOS Project. Apache License 2.0</item>
         <item>Copyright The Android Open Source Project. Apache License 2.0</item>
+        <item>Google Books Ngram data, Google LLC. English fiction 2-grams since 1970, filtered and reduced to the top next words. CC BY 3.0</item>
         <item>Copyright 2015-2024 Unicode, Inc. Unicode License V3</item>
         <item>Copyright 2026 Saalim Quadri. Apache License 2.0</item>
         <item>Copyright 2020-2026 Paweł Kuna. MIT License</item>
@@ -32,6 +34,7 @@
         <item>licenses/Apache-2.0.txt</item>
         <item>licenses/Apache-2.0.txt</item>
         <item>licenses/Apache-2.0.txt</item>
+        <item>licenses/CC-BY-3.0.txt</item>
         <item>emoji/LICENSE-Unicode.txt</item>
         <item>licenses/Apache-2.0.txt</item>
         <item>licenses/MIT-Tabler.txt</item>
