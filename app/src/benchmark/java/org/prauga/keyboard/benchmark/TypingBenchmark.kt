@@ -116,7 +116,10 @@ class TypingBenchmark {
         val themed =
             ContextThemeWrapper(
                 context,
-                KeyboardTheme.getStyleId(context, KeyboardTheme.THEME_ID_PVOT),
+                KeyboardTheme.getStyleId(
+                    context,
+                    arguments.getString("theme", KeyboardTheme.THEME_ID_PVOT.toString()).toInt(),
+                ),
             )
         val editorInfo = EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT }
         return KeyboardLayoutSet.Builder(themed, editorInfo)
