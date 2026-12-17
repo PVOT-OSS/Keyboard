@@ -34,7 +34,7 @@ internal fun SpellCheckerSettingsScreen(onBack: () -> Unit) {
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) viewModel.onEvent(SettingsEvent.SetBoolean(KEY, true))
         }
-    val snapshot = (state as? UiState.Success)?.data ?: return
+    val snapshot = (state as? UiState.Success)?.data?.snapshot ?: return
     PvotSubScreen(stringResource(R.string.android_spell_checker_settings), onBack) {
         item {
             PvotListGroup {

@@ -76,7 +76,6 @@ internal fun SettingsScreen(
     viewModel: SettingsViewModel = settingsViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val choices by viewModel.styleChoices.collectAsStateWithLifecycle()
     val navigator =
         rememberSaveable(
             saver =
@@ -100,7 +99,7 @@ internal fun SettingsScreen(
     }
     BackHandler(enabled = navigator.stack.size > 1) { navigator.back() }
 
-    val snapshot = (state as? UiState.Success)?.data ?: return
+    val data = (state as? UiState.Success)?.data ?: return
     val holder = rememberSaveableStateHolder()
     val back: () -> Unit = { if (!navigator.back()) onExit() }
     AnimatedContent(
@@ -111,10 +110,9 @@ internal fun SettingsScreen(
         holder.SaveableStateProvider(route.name) {
             SettingsRouteContent(
                 route,
-                snapshot,
-                choices,
+                data.snapshot,
+                data.styleChoices,
                 viewModel::onEvent,
-                viewModel::loadStyleChoices,
                 navigator,
                 dialogs,
                 back,
@@ -130,7 +128,6 @@ private fun SettingsRouteContent(
     snapshot: SettingsSnapshot,
     choices: StyleChoices?,
     onEvent: (SettingsEvent) -> Unit,
-    onLoadStyles: () -> Unit,
     navigator: SettingsNavigator,
     dialogs: SettingsDialogState,
     onBack: () -> Unit,
@@ -150,7 +147,7 @@ private fun SettingsRouteContent(
         SettingsRoute.BLOCKED_WORDS -> BlockedWordsScreen(snapshot, onEvent, dialogs, onBack)
         SettingsRoute.LICENSES -> LicensesScreen(onEvent, onBack)
         SettingsRoute.CUSTOM_STYLES -> {
-            LaunchedEffect(Unit) { onLoadStyles() }
+            LaunchedEffect(Unit) { onEvent(SettingsEvent.LoadStyleChoices) }
             CustomStylesScreen(snapshot, choices, onEvent, dialogs, onBack)
         }
     }

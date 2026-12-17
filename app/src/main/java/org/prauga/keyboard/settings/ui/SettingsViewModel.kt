@@ -23,7 +23,6 @@ import org.prauga.keyboard.settings.data.AddStyleResult
 import org.prauga.keyboard.settings.data.InputStylesRepository
 import org.prauga.keyboard.settings.data.SettingsActions
 import org.prauga.keyboard.settings.data.SettingsRepository
-import org.prauga.keyboard.settings.data.SettingsSnapshot
 import org.prauga.keyboard.settings.data.SettingsWriter
 import org.prauga.keyboard.settings.data.StyleChoices
 
@@ -39,14 +38,16 @@ internal class SettingsViewModel(
 
     val effects: Flow<SettingsEffect> = effectChannel.receiveAsFlow()
 
-    val state: StateFlow<UiState<SettingsSnapshot>> =
-        combine(repository.changes, refreshes) { _, _ -> }
-            .map { UiState.Success(repository.load()) as UiState<SettingsSnapshot> }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), UiState.Loading)
-
     private val choices = MutableStateFlow<StyleChoices?>(null)
 
-    val styleChoices: StateFlow<StyleChoices?> = choices
+    val state: StateFlow<UiState<SettingsUiData>> =
+        combine(
+                combine(repository.changes, refreshes) { _, _ -> }.map { repository.load() },
+                choices,
+            ) { snapshot, styleChoices ->
+                UiState.Success(SettingsUiData(snapshot, styleChoices)) as UiState<SettingsUiData>
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), UiState.Loading)
 
     fun onEvent(event: SettingsEvent) {
         when (event) {
@@ -72,6 +73,7 @@ internal class SettingsViewModel(
     private fun run(event: SettingsEvent.Action) {
         when (event) {
             SettingsEvent.Refresh -> refreshes.value++
+            SettingsEvent.LoadStyleChoices -> loadStyleChoices()
             is SettingsEvent.AddStyle -> addStyle(event.locale, event.layout)
             is SettingsEvent.RemoveStyle -> refreshAfter { styles.removeStyle(event.prefSubtype) }
             is SettingsEvent.PreviewVibration -> actions.vibrate(event.milliseconds)
@@ -95,7 +97,7 @@ internal class SettingsViewModel(
         }
     }
 
-    fun loadStyleChoices() {
+    private fun loadStyleChoices() {
         if (choices.value != null) return
         viewModelScope.launch { choices.value = styles.styleChoices() }
     }

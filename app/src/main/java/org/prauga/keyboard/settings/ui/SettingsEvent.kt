@@ -14,6 +14,8 @@ internal sealed interface SettingsEvent {
 
     data object Refresh : Action
 
+    data object LoadStyleChoices : Action
+
     data class SetBoolean(val key: String, val value: Boolean) : Write
 
     data class SetString(val key: String, val value: String) : Write

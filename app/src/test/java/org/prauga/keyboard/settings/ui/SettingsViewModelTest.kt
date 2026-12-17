@@ -69,6 +69,21 @@ class SettingsViewModelTest {
         }
 
     @Test
+    fun styleChoicesJoinTheStateWithoutReloadingTheSnapshot() =
+        runTest(dispatcher) {
+            testSubject.state.test {
+                assertThat(awaitItem()).isEqualTo(UiState.Loading)
+                awaitItem()
+                testSubject.onEvent(SettingsEvent.LoadStyleChoices)
+                val loaded = awaitItem() as UiState.Success
+                assertThat(loaded.data.styleChoices)
+                    .isEqualTo(StyleChoices(emptyList(), emptyList()))
+                assertThat(repository.loads).isEqualTo(1)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
     fun preferenceWritesReachTheWriter() {
         testSubject.onEvent(SettingsEvent.SetBoolean("auto_cap", false))
         testSubject.onEvent(SettingsEvent.SetTheme(THEME_ID))
