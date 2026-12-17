@@ -19,7 +19,7 @@ SPDX-FileCopyrightText = "2007-2023 Gradle, Inc."
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["fastlane/metadata/android/**/*.txt", "fastlane/metadata/android/**/*.png", "app/lint-baseline.xml", "app/src/benchmark/assets/**"]
+path = ["fastlane/metadata/android/**/*.txt", "fastlane/metadata/android/**/*.png", "app/dependencies/**", "app/lint-baseline.xml", "app/src/benchmark/assets/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Saalim Quadri <danascape@gmail.com>"
 SPDX-License-Identifier = "Apache-2.0"

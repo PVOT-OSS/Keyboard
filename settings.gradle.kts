@@ -40,3 +40,5 @@ includeBuild("PvotLib") {
 include(":app")
 
 include(":tools:make-keyboard-text")
+
+include(":quality:konsist")

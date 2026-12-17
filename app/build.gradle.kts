@@ -6,7 +6,10 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.pvot.android.application)
     alias(libs.plugins.pvot.android.compose)
+    alias(libs.plugins.dependency.guard)
 }
+
+dependencyGuard { configuration("releaseRuntimeClasspath") { tree = true } }
 
 val releaseKeystore = rootProject.file("keystore.properties")
 
