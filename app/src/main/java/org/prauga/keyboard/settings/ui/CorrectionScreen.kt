@@ -7,6 +7,7 @@ package org.prauga.keyboard.settings.ui
 
 import android.Manifest
 import android.content.Intent
+import android.provider.Settings as SystemSettings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -56,9 +57,7 @@ private fun DictionariesGroup(
             linkRow(
                 title = R.string.edit_personal_dictionary,
                 onClick = {
-                    context.startActivity(
-                        Intent(android.provider.Settings.ACTION_USER_DICTIONARY_SETTINGS)
-                    )
+                    context.startActivity(Intent(SystemSettings.ACTION_USER_DICTIONARY_SETTINGS))
                 },
             )
         }

@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.provider.Settings as SystemSettings
 import android.view.inputmethod.InputMethodManager
 import androidx.preference.PreferenceManager
 import kotlinx.coroutines.Dispatchers
@@ -69,7 +70,7 @@ internal class PreferenceSettingsRepository(
                 photoSet = KeyboardPhoto.isSet(context),
                 personalDictionaryAvailable =
                     context.packageManager.resolveActivity(
-                        Intent(android.provider.Settings.ACTION_USER_DICTIONARY_SETTINGS),
+                        Intent(SystemSettings.ACTION_USER_DICTIONARY_SETTINGS),
                         PackageManager.MATCH_DEFAULT_ONLY,
                     ) != null,
                 contactsGranted =
