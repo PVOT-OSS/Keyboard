@@ -17,6 +17,7 @@
 package org.prauga.keyboard;
 
 import org.prauga.keyboard.annotations.UsedForTesting;
+import org.prauga.keyboard.autocorrect.DeliberateCase;
 import org.prauga.keyboard.event.CombinerChain;
 import org.prauga.keyboard.event.Event;
 import org.prauga.keyboard.SuggestedWords.SuggestedWordInfo;
@@ -348,8 +349,7 @@ public final class WordComposer {
     }
 
     public boolean hasCapitalAfterFirstLetter() {
-        return mCapsCount > 0 && mTypedWordCache.length() > 0
-                && !Character.isUpperCase(Character.codePointAt(mTypedWordCache, 0));
+        return DeliberateCase.hasCapitalAfterFirstLetter(mTypedWordCache);
     }
 
     /**
