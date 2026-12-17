@@ -679,6 +679,14 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         mMainKeyboardFrame = mCurrentInputView.findViewById(R.id.main_keyboard_frame);
         final Drawable photo = KeyboardPhoto.newDrawable(mThemeContext);
         mPhotoActive = photo != null;
+        if (!mPhotoActive && KeyboardPhoto.isSet(displayContext)) {
+            KeyboardPhoto.load(displayContext, () -> {
+                if (mKeyboardView != null) {
+                    mLatinIME.setInputView(onCreateInputView(
+                            displayContext, mIsHardwareAcceleratedDrawingEnabled));
+                }
+            });
+        }
         if (mPhotoActive) {
             mMainKeyboardFrame.setBackground(photo);
         }

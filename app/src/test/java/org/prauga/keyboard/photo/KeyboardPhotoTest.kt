@@ -12,9 +12,9 @@ import org.junit.Test
 class KeyboardPhotoTest {
     @Test
     fun largePhotosAreSampledDownToTheMaximumEdge() {
-        assertEquals(1, KeyboardPhoto.sampleSize(1080, 720, 1440))
-        assertEquals(2, KeyboardPhoto.sampleSize(4000, 3000, 1440))
-        assertEquals(4, KeyboardPhoto.sampleSize(6000, 4000, 1440))
+        assertEquals(1, PhotoDecoder.sampleSize(1080, 720, 1440))
+        assertEquals(2, PhotoDecoder.sampleSize(4000, 3000, 1440))
+        assertEquals(4, PhotoDecoder.sampleSize(6000, 4000, 1440))
     }
 
     @Test

@@ -8,7 +8,6 @@ package org.prauga.keyboard.photo
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.util.Log
@@ -24,9 +23,6 @@ object KeyboardPhoto {
     private const val MAX_EDGE = 1440
     private const val JPEG_QUALITY = 90
 
-    private var cachedVersion = 0L
-    private var cachedBitmap: Bitmap? = null
-
     @JvmStatic fun version(prefs: SharedPreferences): Long = prefs.getLong(PREF_PHOTO_VERSION, 0)
 
     @JvmStatic
@@ -34,40 +30,31 @@ object KeyboardPhoto {
         version(PreferenceManager.getDefaultSharedPreferences(context)) != 0L
 
     @JvmStatic
-    @Synchronized
     fun newDrawable(context: Context): Drawable? {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-        val version = version(prefs)
-        if (version != 0L && (version != cachedVersion || cachedBitmap == null)) {
-            cachedBitmap = BitmapFactory.decodeFile(file(context).path)
-            cachedVersion = version
-        }
-        val bitmap = cachedBitmap?.takeIf { version != 0L } ?: return null
+        val bitmap = PhotoCache.bitmapFor(version(prefs)) ?: return null
         return PhotoDrawable(bitmap, dimAlpha(prefs.getString(PREF_PHOTO_DARKNESS, null)))
     }
 
+    @JvmStatic
+    fun load(context: Context, onLoaded: Runnable) {
+        val version = version(PreferenceManager.getDefaultSharedPreferences(context))
+        PhotoCache.load(file(context.applicationContext), version, onLoaded)
+    }
+
     fun save(context: Context, source: Uri): Boolean {
-        val bitmap = readScaled(context, source)
+        val bitmap = PhotoDecoder.readScaled(context, source, MAX_EDGE)
         val saved = bitmap != null && write(context, bitmap)
-        if (saved) {
+        if (bitmap != null && saved) {
+            val version = System.currentTimeMillis()
+            PhotoCache.put(bitmap, version)
             PreferenceManager.getDefaultSharedPreferences(context)
                 .edit()
-                .putLong(PREF_PHOTO_VERSION, System.currentTimeMillis())
+                .putLong(PREF_PHOTO_VERSION, version)
                 .apply()
         }
         return saved
     }
-
-    private fun readScaled(context: Context, source: Uri): Bitmap? =
-        try {
-            decodeScaled(context, source)
-        } catch (e: IOException) {
-            Log.w(TAG, "Cannot read the photo", e)
-            null
-        } catch (e: SecurityException) {
-            Log.w(TAG, "Cannot read the photo", e)
-            null
-        }
 
     private fun write(context: Context, bitmap: Bitmap): Boolean =
         try {
@@ -81,6 +68,7 @@ object KeyboardPhoto {
         }
 
     fun remove(context: Context) {
+        PhotoCache.clear()
         if (!file(context).delete()) {
             Log.w(TAG, "Cannot delete the photo")
         }
@@ -100,28 +88,6 @@ object KeyboardPhoto {
             "dark" -> DIM_DARK
             else -> DIM_MEDIUM
         }
-
-    internal fun sampleSize(width: Int, height: Int, maxEdge: Int): Int {
-        var sample = 1
-        while (maxOf(width, height) / (sample * 2) >= maxEdge) {
-            sample *= 2
-        }
-        return sample
-    }
-
-    private fun decodeScaled(context: Context, source: Uri): Bitmap? {
-        val resolver = context.contentResolver
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-            ?: return null
-        val options =
-            BitmapFactory.Options().apply {
-                inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, MAX_EDGE)
-            }
-        return resolver.openInputStream(source)?.use {
-            BitmapFactory.decodeStream(it, null, options)
-        }
-    }
 
     private fun file(context: Context) = File(context.noBackupFilesDir, FILE_NAME)
 }
