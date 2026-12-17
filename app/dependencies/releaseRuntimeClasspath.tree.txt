@@ -517,7 +517,11 @@
 |    \--- androidx.collection:collection:1.0.0 -> 1.5.0 (*)
 +--- androidx.autofill:autofill:1.1.0
 |    \--- androidx.core:core:1.1.0 -> 1.17.0 (*)
-+--- com.prauga.pvot:design-system -> project ':PvotLib:design-system'
++--- com.prauga.pvot:design-system:1.2.0
+|    +--- androidx.compose:compose-bom:2026.02.01 (*)
+|    +--- androidx.compose.ui:ui-tooling-preview -> 1.11.0 (*)
+|    +--- androidx.core:core-ktx:1.17.0 (*)
+|    +--- androidx.window:window:1.5.0 (*)
 |    +--- androidx.activity:activity-compose:1.12.2
 |    |    +--- androidx.activity:activity:1.12.2 (*)
 |    |    +--- androidx.compose.runtime:runtime:1.7.0 -> 1.11.0 (*)
@@ -699,7 +703,6 @@
 |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0 (*)
 |    |    +--- androidx.activity:activity:1.12.2 (c)
 |    |    \--- androidx.activity:activity-ktx:1.12.2 (c)
-|    +--- androidx.compose:compose-bom:2026.02.01 (*)
 |    +--- androidx.compose.ui:ui -> 1.11.0 (*)
 |    +--- androidx.compose.ui:ui-graphics -> 1.11.0 (*)
 |    +--- androidx.compose.material3:material3 -> 1.4.0
@@ -790,20 +793,17 @@
 |    |         |    \--- androidx.lifecycle:lifecycle-process:2.11.0 (c)
 |    |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.4.21 (*)
 |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21 -> 2.4.21 (c)
-|    +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 (*)
+|    \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 (*)
++--- com.prauga.pvot:design-system-views:1.2.0
+|    \--- com.google.android.material:material:1.14.0 (*)
++--- com.prauga.pvot:core-ui:1.2.0
+|    +--- androidx.compose:compose-bom:2026.02.01 (*)
 |    +--- androidx.compose.ui:ui-tooling-preview -> 1.11.0 (*)
 |    +--- androidx.core:core-ktx:1.17.0 (*)
-|    \--- androidx.window:window:1.5.0 (*)
-+--- com.prauga.pvot:design-system-views -> project ':PvotLib:design-system-views'
-|    \--- com.google.android.material:material:1.14.0 (*)
-+--- com.prauga.pvot:core-ui -> project ':PvotLib:core-ui'
-|    +--- androidx.compose:compose-bom:2026.02.01 (*)
 |    +--- androidx.compose.ui:ui -> 1.11.0 (*)
 |    +--- androidx.compose.ui:ui-graphics -> 1.11.0 (*)
 |    +--- androidx.compose.material3:material3 -> 1.4.0 (*)
-|    +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 (*)
-|    +--- androidx.compose.ui:ui-tooling-preview -> 1.11.0 (*)
-|    \--- androidx.core:core-ktx:1.17.0 (*)
+|    \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 (*)
 +--- androidx.activity:activity-compose:1.12.2 (*)
 +--- androidx.lifecycle:lifecycle-runtime-compose:2.11.0 (*)
 \--- androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0

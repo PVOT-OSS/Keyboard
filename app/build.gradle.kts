@@ -11,6 +11,13 @@ plugins {
 
 dependencyGuard { configuration("releaseRuntimeClasspath") { tree = true } }
 
+// The baselines record PvotLib from Maven; a source build in PvotLib/ resolves differently.
+val pvotLibFromSource = rootProject.file("PvotLib/settings.gradle.kts").exists()
+
+tasks
+    .matching { it.name.startsWith("dependencyGuard") || it.name.startsWith("dependencyTreeDiff") }
+    .configureEach { enabled = !pvotLibFromSource }
+
 val releaseKeystore = rootProject.file("keystore.properties")
 
 android {

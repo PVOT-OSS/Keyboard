@@ -5,7 +5,7 @@
 assertk = "0.28.1"
 coroutines = "1.11.0"
 activityCompose = "1.12.2"
-agp = "9.5.0"
+agp = "9.5.2"
 autofill = "1.1.0"
 composeBom = "2026.02.01"
 composeRules = "0.6.8"
@@ -19,6 +19,7 @@ ktfmt = "0.64"
 lifecycle = "2.11.0"
 material = "1.14.0-alpha09"
 preference = "1.2.1"
+pvot = "1.2.0"
 spotless = "8.11.0"
 turbine = "1.2.1"
 testExtJunit = "1.2.1"
@@ -50,9 +51,9 @@ kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-pl
 spotless-gradlePlugin = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotless" }
 detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 compose-rules-detekt = { group = "io.nlopez.compose.rules", name = "detekt", version.ref = "composeRules" }
-pvot-core-ui = { module = "com.prauga.pvot:core-ui" }
-pvot-design-system = { module = "com.prauga.pvot:design-system" }
-pvot-design-system-views = { module = "com.prauga.pvot:design-system-views" }
+pvot-core-ui = { module = "com.prauga.pvot:core-ui", version.ref = "pvot" }
+pvot-design-system = { module = "com.prauga.pvot:design-system", version.ref = "pvot" }
+pvot-design-system-views = { module = "com.prauga.pvot:design-system-views", version.ref = "pvot" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
