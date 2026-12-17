@@ -26,13 +26,18 @@ is sent anywhere by the app. There are no ads, analytics, trackers or third-part
   and clips copied while you type in a
   password field or a private field (such as an incognito browser tab), are never kept. Items you pin are saved in
   the app's private storage until you unpin or delete them; they are excluded from device backups.
+- **Keyboard photo**: if you choose a photo as the keyboard background, a scaled copy is kept in the
+  app's private storage until you remove it. It is excluded from device backups.
+- **Typing statistics**: the keyboard counts how many words you type, glide and have corrected, and
+  the keystrokes saved. Only the totals are kept, never the words, and nothing is counted in
+  incognito or private fields. You can reset them with Settings, Typing stats.
 - **Contacts**: with "Suggest Contact names" on and the contacts permission granted, contact names
   are used for suggestions and spell checking. They are not saved outside the app's dictionary.
 
 ## Backups and files
 
-- Android's device backup may include the app's settings, blocked words and learned words, and
-  restore them on a new device. Pinned clipboard items are never included. This backup is handled
+- Android's device backup may include the app's settings, blocked words, learned words and
+  typing statistics, and restore them on a new device. Pinned clipboard items are never included. This backup is handled
   by Android and your backup provider.
 - Export personal dictionary writes your personal dictionary to a file you choose. Import reads a
   file you choose. The app only accesses files you pick.
