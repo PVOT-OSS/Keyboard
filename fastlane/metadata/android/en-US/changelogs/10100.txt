@@ -1,0 +1,6 @@
+# What's changed
+- Next-word suggestions in English: the keyboard now suggests the word you're likely to type next
+- Words with a capital inside, like iPhone or camelCase names, are no longer autocorrected
+- The keyboard opens faster when a background photo is set
+- Screen readers now announce when text selection is on
+- Updated Pvot design components
