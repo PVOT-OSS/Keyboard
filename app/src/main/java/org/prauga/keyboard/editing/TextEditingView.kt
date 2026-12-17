@@ -98,7 +98,7 @@ class TextEditingView(context: Context, attrs: AttributeSet?) : LinearLayout(con
                     if (key === select && selecting) selectedColor else chipColor
                 )
         }
-        select.isActivated = selecting
+        select.isSelected = selecting
     }
 
     private fun setUpMoveKey(viewId: Int, keyCode: Int) {
