@@ -20,6 +20,8 @@ tasks
 
 val releaseKeystore = rootProject.file("keystore.properties")
 
+base { archivesName = "PvotKeyboard-v${rootProject.extra["versionName"]}" }
+
 android {
     namespace = "org.prauga.keyboard"
     ndkVersion = "25.1.8937393"
